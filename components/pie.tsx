@@ -3,6 +3,7 @@ import { Logo } from './iconos'
 import { APP_URL } from '@/lib/seo'
 import { fechaLarga } from '@/lib/logica'
 import { cifras } from '@/lib/datos'
+import { BotonAjustesCookies } from '@/components/cookies/boton-ajustes'
 
 export function Pie() {
   const { generado } = cifras()
@@ -23,6 +24,9 @@ export function Pie() {
           <Link href="/glosario">Glosario</Link>
           <Link href="/#preguntas">Preguntas</Link>
           <Link href="/creditos">Créditos de las fotos</Link>
+          <Link href="/privacidad">Privacidad</Link>
+          <Link href="/cookies">Cookies</Link>
+          <BotonAjustesCookies />
           <a href={APP_URL} rel="noopener">
             Abrir Tendido
           </a>

@@ -4,6 +4,8 @@ import { bodoni, schibsted } from './fuentes'
 import { Cabecera } from '@/components/cabecera'
 import { Dock } from '@/components/dock'
 import { Pie } from '@/components/pie'
+import { AvisoCookies } from '@/components/cookies/aviso-cookies'
+import { Medicion } from '@/components/cookies/medicion'
 import { INDEXABLE, SITE_O_LOCAL } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -41,6 +43,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="contenido">{children}</main>
         <Pie />
         <Dock />
+        <AvisoCookies />
+        <Medicion />
       </body>
     </html>
   )

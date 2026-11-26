@@ -13,5 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     e('/escalafon/2025', 0.6),
     ...todasLasFerias().map((f) => e(`/ferias/${f.slug}`, f.anio === 2026 ? 0.7 : 0.5)),
     e('/creditos', 0.2),
+    e('/privacidad', 0.1),
+    e('/cookies', 0.1),
   ]
 }
