@@ -1,0 +1,39 @@
+--- a/composeApp/src/desktopMain/kotlin/app/toros/Capturas.kt
++++ b/composeApp/src/desktopMain/kotlin/app/toros/Capturas.kt
+@@ -11,6 +11,8 @@
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import java.io.File
++import kotlinx.serialization.json.jsonObject
++import kotlinx.serialization.json.jsonPrimitive
+ 
+ /**
+  * Genera capturas PNG de las pantallas para revisar el diseño sin emulador.
+@@ -20,7 +22,7 @@
+     val salida = File(args.getOrElse(0) { "capturas" }).apply { mkdirs() }
+     val solo = System.getProperty("solo") ?: System.getenv("SOLO")
+     val bytes = Thread.currentThread().contextClassLoader.getResourceAsStream("composeResources/app.toros.res/files/datos.json")!!.readBytes()
+-    val repo = Repositorio.desde(bytes)
++    val repo = Repositorio.desde(if (System.getenv("SOLO_LIBRES") != null) sinFotosPersonales(bytes) else bytes)
+     val alto = (System.getenv("ALTO") ?: "1700").toInt()
+     System.getenv("APARIENCIA")?.let { app.toros.ui.Apariencia.poner(it) }
+     System.getenv("FAVS")?.let { _ ->
+@@ -215,3 +217,18 @@
+     }
+     System.exit(0)
+ }
++
++/** Quita las fotos de licencia «solo uso personal» (Cultoro) para capturas que se publican fuera de la app. */
++private fun sinFotosPersonales(bytes: ByteArray): ByteArray {
++    val raiz = Repositorio.json.parseToJsonElement(bytes.decodeToString()).jsonObject
++    fun esLibre(f: kotlinx.serialization.json.JsonElement) =
++        f.jsonObject["licencia"]?.jsonPrimitive?.content?.contains("personal", ignoreCase = true) != true
++    fun limpiar(lista: kotlinx.serialization.json.JsonElement?) = kotlinx.serialization.json.JsonArray(
++        (lista as? kotlinx.serialization.json.JsonArray ?: kotlinx.serialization.json.JsonArray(emptyList())).map { e ->
++            val o = e.jsonObject
++            val fotos = o["fotos"] as? kotlinx.serialization.json.JsonArray ?: return@map e
++            kotlinx.serialization.json.JsonObject(o + ("fotos" to kotlinx.serialization.json.JsonArray(fotos.filter(::esLibre))))
++        })
++    val nuevo = kotlinx.serialization.json.JsonObject(raiz + listOf("plazas", "toreros", "ganaderias").associateWith { limpiar(raiz[it]) })
++    return nuevo.toString().encodeToByteArray()
++}

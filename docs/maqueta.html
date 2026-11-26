@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta Tendido</title>
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(maqueta-img/fonts/bodoni_black.ttf);font-weight:900}
+@font-face{font-family:"Bodoni Moda";src:url(maqueta-img/fonts/bodoni_bold.ttf);font-weight:700}
+@font-face{font-family:"Bodoni Moda";src:url(maqueta-img/fonts/bodoni_italic_bold.ttf);font-weight:700;font-style:italic}
+@font-face{font-family:"Schibsted Grotesk";src:url(maqueta-img/fonts/schibsted_regular.ttf);font-weight:400}
+@font-face{font-family:"Schibsted Grotesk";src:url(maqueta-img/fonts/schibsted_medium.ttf);font-weight:500}
+@font-face{font-family:"Schibsted Grotesk";src:url(maqueta-img/fonts/schibsted_semibold.ttf);font-weight:600}
+
+:root{
+  --zaino:#12100E; --sup:#1C1916; --sup-alta:#29241F; --linea:#342E28;
+  --marfil:#F4EEE3; --marfil-2:#F6F0E4; --medio:#B9AF9F; --tenue:#8A8072;
+  --oro:#D8B160; --oro-foto:#DDB966; --grana:#C42B30; --grana-osc:#7E171C;
+  --serif:"Bodoni Moda",Didot,"Bodoni 72",serif;
+  --sans:"Schibsted Grotesk",system-ui,sans-serif;
+  --gutter:20px; --max:1240px;
+}
+@media (min-width:1024px){:root{--gutter:56px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--zaino);color:var(--marfil);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.serif{font-family:var(--serif)}
+
+/* etiqueta de maqueta (no forma parte del diseño) */
+.tag{position:absolute;top:0;right:0;z-index:99;font:500 10px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;
+  color:#12100E;background:#D8B160;padding:6px 8px;border-bottom-left-radius:6px}
+
+.f{position:relative;overflow:hidden;isolation:isolate}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:overlay;
+  background:url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>')}
+.tendidos{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-radial-gradient(circle at 50% 118%, transparent 0 54px, rgba(244,238,227,.05) 54px 55px);
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 100%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 100%,#000 0%,transparent 75%)}
+
+/* ---------- cabecera ---------- */
+.hdr{position:absolute;top:0;left:0;right:0;z-index:40;height:64px;display:flex;align-items:center;gap:28px;padding:0 var(--gutter)}
+.logo{display:flex;align-items:center;gap:10px;font:900 22px/1 var(--serif);color:var(--marfil);text-decoration:none}
+.logo svg{width:30px;height:30px}
+.nav{display:none;gap:28px;margin-left:auto}
+.nav a{font:500 15px/1 var(--sans);color:var(--medio);text-decoration:none}
+.glass{margin-left:auto;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;
+  font:600 14px/1 var(--sans);color:var(--marfil);text-decoration:none;letter-spacing:-.01em;
+  background:linear-gradient(180deg,rgba(244,238,227,.14),rgba(244,238,227,.04));
+  box-shadow:inset 0 1px 0 rgba(244,238,227,.25),inset 0 0 0 1px rgba(244,238,227,.12),0 6px 18px rgba(0,0,0,.35);
+  backdrop-filter:blur(12px)}
+@media (min-width:1024px){.nav{display:flex}.glass{margin-left:8px;height:44px;padding:0 20px;font-size:15px}}
+
+/* ---------- PORTADA paso 1 ---------- */
+.hero1{height:844px;background:var(--zaino)}
+@media (min-width:1024px){.hero1{height:900px}}
+.h1wrap{position:relative;z-index:10;padding:116px var(--gutter) 0;text-align:center}
+.kicker{font:600 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+h1{margin-top:20px;font-family:var(--serif);font-weight:900;font-size:clamp(46px,8.2vw + 12px,124px);line-height:.94;letter-spacing:-.015em}
+h1 .l1{display:block;color:var(--marfil);text-shadow:0 10px 30px rgba(244,238,227,.12)}
+h1 .l2{display:block;font-style:italic;font-weight:700;
+  background:linear-gradient(180deg,#F1DDA8 0%,#D8B160 55%,#9C7A35 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 22px rgba(216,177,96,.18));padding-bottom:.08em}
+.sub{margin:24px auto 0;max-width:34ch;font:400 clamp(17px,.5vw + 15px,21px)/1.5 var(--sans);color:var(--medio)}
+.hero-ctas{margin-top:28px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-grana{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;background:var(--grana);color:var(--marfil-2);
+  font:600 16px/1 var(--sans);text-decoration:none;box-shadow:0 10px 30px -8px rgba(196,43,48,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-grana svg{width:16px;height:16px}
+.glass.sec{margin:0;height:52px;padding:0 22px;font-size:16px}
+@media (max-width:420px){.btn-grana,.glass.sec{height:48px;padding:0 18px;font-size:15px}}
+.peek{position:absolute;left:50%;transform:translateX(-50%);bottom:-536px;z-index:20;width:92vw;height:720px;border-radius:32px}
+@media (min-width:1024px){.peek{width:85vw;border-radius:40px;bottom:-560px}}
+.scrollcue{position:absolute;bottom:208px;left:0;right:0;text-align:center;z-index:30;font:500 13px/1 var(--sans);color:var(--tenue)}
+@media (min-width:1024px){.scrollcue{bottom:192px}}
+
+/* tarjeta zaino/oro */
+.card{background:linear-gradient(150deg,#2A241E 0%,#16130F 58%,#100E0C 100%);
+  box-shadow:0 40px 100px -20px rgba(0,0,0,.9),0 20px 40px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(216,177,96,.35),inset 0 0 0 1px rgba(216,177,96,.14);overflow:hidden}
+.card .foto{position:absolute;inset:0;background:url(maqueta-img/c_plaza_real_maestranza_de_caballeria_de_sevilla_0.webp) center 70%/cover;opacity:.16;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 60%,#000,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 60%,#000,transparent 80%);filter:saturate(.7)}
+.card .sheen{position:absolute;inset:0;background:radial-gradient(700px circle at 62% 30%,rgba(244,238,227,.07),transparent 45%);mix-blend-mode:screen}
+.card .filete{position:absolute;inset:14px;border:1px solid rgba(216,177,96,.22);border-radius:inherit;pointer-events:none}
+
+/* ---------- PORTADA paso 3 (tarjeta a pantalla completa) ---------- */
+.hero3{height:844px}
+@media (min-width:1024px){.hero3{height:900px}}
+.hero3 .card{position:absolute;inset:0;border-radius:0}
+.hero3 .card .filete{inset:16px;border-radius:24px}
+.g{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:64px 20px 96px}
+.brand{font:900 56px/1 var(--serif);letter-spacing:.02em;text-transform:uppercase;
+  background:linear-gradient(180deg,#F6F0E4 0%,#CFC4B1 70%,#A89C88 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.8))}
+.brand small{display:block;text-align:center;margin-top:10px;font:600 11px/1 var(--sans);letter-spacing:.2em;color:var(--oro);-webkit-text-fill-color:var(--oro)}
+.cl h2{font:700 26px/1.12 var(--serif);text-align:center;max-width:15ch;margin:0 auto}
+.cl p{display:none}
+.phone-zone{position:relative;width:100%;height:440px;margin-top:12px;display:flex;align-items:center;justify-content:center;perspective:1000px}
+.phone{position:relative;width:280px;height:580px;border-radius:48px;background:#0B0A09;transform:scale(.72) rotateY(-8deg) rotateX(4deg);
+  box-shadow:inset 0 0 0 2px #4A4137,inset 0 0 0 7px #000,0 40px 80px -15px rgba(0,0,0,.9),0 15px 25px -5px rgba(0,0,0,.7)}
+.phone .btnhw{position:absolute;left:-3px;width:3px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#4A4137,#1A1713)}
+.screen{position:absolute;inset:7px;border-radius:41px;overflow:hidden;background:var(--zaino)}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+.screen .glare{position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 45%)}
+.island{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000;z-index:5}
+.badge{position:absolute;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(244,238,227,.12),rgba(244,238,227,.03));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  box-shadow:0 0 0 1px rgba(244,238,227,.12),0 25px 50px -12px rgba(0,0,0,.8),inset 0 1px 1px rgba(244,238,227,.2)}
+.badge .v{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(216,177,96,.45);
+  font:900 22px/1 var(--serif);color:var(--oro);background:radial-gradient(circle at 50% 35%,rgba(216,177,96,.18),rgba(0,0,0,.2))}
+.badge .v img{width:44px;height:44px;border-radius:50%}
+.badge b{display:block;font:600 13px/1.2 var(--sans);color:var(--marfil)}
+.badge span{display:block;margin-top:2px;font:400 11.5px/1.2 var(--sans);color:var(--medio)}
+.b1{top:96px;left:0}.b2{bottom:-4px;right:0}
+@media (min-width:1024px){
+  .g{display:grid;grid-template-columns:1fr 1.05fr 1fr;align-items:center;gap:32px;max-width:1320px;margin:0 auto;padding:0 64px}
+  .cl{order:1}.cl h2{font-size:46px;text-align:left;margin:0}
+  .cl p{display:block;margin-top:20px;font:400 18px/1.55 var(--sans);color:var(--medio);max-width:34ch}
+  .cl .mini{margin-top:28px;display:flex;gap:28px}
+  .cl .mini div{font:900 34px/1 var(--serif);color:var(--oro)}
+  .cl .mini span{display:block;margin-top:6px;font:500 12px/1 var(--sans);color:var(--medio);letter-spacing:.04em}
+  .phone-zone{order:2;height:640px}.phone{transform:rotateY(-10deg) rotateX(5deg)}
+  .brand{order:3;font-size:92px;text-align:right;justify-self:end}
+  .brand small{font-size:12px;text-align:right}
+  .b1{top:36px;left:-24px}.b2{bottom:110px;right:-56px}
+  .badge{padding:12px 18px 12px 12px}.badge b{font-size:14px}.badge span{font-size:12.5px}
+}
+.mini{display:none}
+
+/* dock móvil */
+.dock{position:absolute;left:12px;right:12px;bottom:16px;z-index:60;height:64px;border-radius:24px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;
+  background:linear-gradient(180deg,rgba(41,36,31,.72),rgba(18,16,14,.78));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:inset 0 1px 0 rgba(244,238,227,.18),inset 0 0 0 1px rgba(244,238,227,.10),0 18px 40px -10px rgba(0,0,0,.8)}
+.dock svg{width:32px;height:32px;flex:none}
+.dock .t{flex:1;min-width:0}
+.dock .t b{display:block;font:900 16px/1 var(--serif)}
+.dock .t span{display:block;margin-top:4px;font:400 12px/1 var(--sans);color:var(--medio)}
+.dock .btn-grana{height:48px;padding:0 18px;font-size:15px}
+@media (min-width:1024px){.dock{display:none}}
+
+/* ---------- ASÍ ES TENDIDO (focus rail) ---------- */
+.rail{padding:72px 0 64px;background:var(--zaino)}
+@media (min-width:1024px){.rail{padding:128px 0 112px}}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+h2.t2{margin-top:14px;font:700 clamp(36px,3.6vw + 20px,76px)/1 var(--serif);letter-spacing:-.01em;max-width:16ch}
+.lead{margin-top:16px;font:400 clamp(17px,.4vw + 15px,20px)/1.5 var(--sans);color:var(--medio);max-width:46ch}
+.stage{position:relative;height:500px;margin-top:28px;perspective:1200px}
+.amb{position:absolute;inset:-40px 0;background:url(maqueta-img/cap-festejo.webp) center/cover;filter:blur(60px) saturate(1.6);opacity:.28}
+.amb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--zaino) 0%,rgba(18,16,14,.4) 50%,var(--zaino) 100%)}
+.rc{position:absolute;left:50%;top:50%;width:204px;height:446px;margin:-223px 0 0 -102px;border-radius:26px;overflow:hidden;
+  border-top:1px solid rgba(244,238,227,.2);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);transform-style:preserve-3d;background:var(--sup)}
+.rc img{width:100%;height:100%;object-fit:cover;object-position:top}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%)}
+.rc.c0{z-index:5;box-shadow:0 0 0 1px rgba(216,177,96,.5),0 40px 80px -20px rgba(0,0,0,.95),0 0 60px -10px rgba(216,177,96,.25)}
+.rc.l1{transform:translateX(-176px) translateZ(-180px) rotateY(20deg) scale(.85);filter:blur(3px) brightness(.6);opacity:.75;z-index:3}
+.rc.r1{transform:translateX(176px) translateZ(-180px) rotateY(-20deg) scale(.85);filter:blur(3px) brightness(.6);opacity:.75;z-index:3}
+.rc.l2,.rc.r2{display:none}
+@media (min-width:1024px){
+  .stage{height:600px;margin-top:40px}
+  .rc{width:246px;height:538px;margin:-269px 0 0 -123px}
+  .rc.l1{transform:translateX(-300px) translateZ(-180px) rotateY(20deg) scale(.85);filter:blur(3px) brightness(.6)}
+  .rc.r1{transform:translateX(300px) translateZ(-180px) rotateY(-20deg) scale(.85);filter:blur(3px) brightness(.6)}
+  .rc.l2{display:block;transform:translateX(-560px) translateZ(-360px) rotateY(40deg) scale(.85);filter:blur(10px) brightness(.5);opacity:.3;z-index:1}
+  .rc.r2{display:block;transform:translateX(560px) translateZ(-360px) rotateY(-40deg) scale(.85);filter:blur(8px) brightness(.5);opacity:.3;z-index:1}
+}
+.info{display:flex;flex-direction:column;gap:20px;margin-top:20px}
+.info .meta{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+.info h3{margin-top:10px;font:700 clamp(28px,1.4vw + 20px,42px)/1.05 var(--serif)}
+.info p{margin-top:10px;font:400 16px/1.55 var(--sans);color:var(--medio);max-width:42ch}
+.ctrl{display:flex;align-items:center;gap:12px}
+.pill{display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(28,25,22,.85);box-shadow:inset 0 0 0 1px rgba(244,238,227,.1)}
+.pill button{all:unset;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--marfil)}
+.pill button svg{width:20px;height:20px}
+.pill span{min-width:52px;text-align:center;font:500 13px/1 ui-monospace,monospace;color:var(--medio);font-variant-numeric:tabular-nums}
+.link-oro{display:inline-flex;align-items:center;gap:8px;height:44px;font:600 15px/1 var(--sans);color:var(--oro);text-decoration:none;border-bottom:1px solid rgba(216,177,96,.4)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.dots i{width:6px;height:6px;border-radius:3px;background:var(--linea)}.dots i.on{width:22px;background:var(--oro)}
+@media (min-width:1024px){.info{flex-direction:row;align-items:flex-end;justify-content:space-between;margin-top:36px}.dots{display:none}}
+
+/* ---------- LAS PLAZAS (animated slideshow) ---------- */
+.plazas{padding:72px 0 80px;background:var(--zaino);border-top:1px solid var(--linea)}
+.pz-img{position:relative;margin:28px var(--gutter) 0;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--sup)}
+.pz-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pz-img .prev{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.pz-img .next{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.pz-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,16,14,.85) 0%,transparent 40%)}
+.pz-cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;font:400 12px/1.4 var(--sans);color:var(--medio)}
+.pz-cap b{display:block;font:700 15px/1.2 var(--sans);color:var(--marfil);margin-bottom:2px}
+.pz-list{list-style:none;margin:16px var(--gutter) 0}
+.pz-list li{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:60px;padding:14px 0 12px;border-bottom:1px solid var(--linea)}
+.pz-list .n{font:700 32px/1 var(--serif);color:var(--tenue)}
+.pz-list .d{font:500 12.5px/1.2 var(--sans);color:var(--tenue);text-align:right}
+.pz-list li.on .n{color:var(--marfil)}.pz-list li.on .d{color:var(--oro)}
+.pz-list li.on::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:58%;background:var(--oro)}
+.pz-foot{margin:22px var(--gutter) 0}
+@media (min-width:1024px){
+  .plazas{padding:0;height:940px}
+  .plazas .head{position:absolute;top:104px;left:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));z-index:5}
+  .pz-img{position:absolute;right:0;top:0;bottom:0;margin:0;width:62vw;max-width:900px;aspect-ratio:auto;border-radius:0}
+  .pz-img::after{background:linear-gradient(90deg,var(--zaino) 0%,rgba(18,16,14,.55) 22%,transparent 50%),linear-gradient(0deg,rgba(18,16,14,.8),transparent 30%)}
+  .pz-cap{left:auto;right:40px;bottom:32px;text-align:right;max-width:360px}
+  .plazas .head h2.t2{font-size:64px}
+  .pz-list{position:absolute;left:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));top:452px;margin:0;width:560px;z-index:5}
+  .pz-list li{border:0;min-height:0;padding:0;justify-content:flex-start;gap:20px}
+  .pz-list .n{font-size:52px;line-height:1.1}
+  .pz-list .d{order:-1;width:26px;text-align:left;font:600 12px/1 var(--sans);letter-spacing:.1em}
+  .pz-list li.on::after{display:none}
+  .pz-list .d::before{content:attr(data-i)}
+  .pz-foot{position:absolute;left:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));bottom:56px;margin:0;z-index:5}
+}
+.pz-list .d .full{display:inline}
+@media (min-width:1024px){.pz-list .d .full{display:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="logo" viewBox="18 18 72 72"><path fill="none" stroke="#D8B160" stroke-width="2.7" d="M25.8,54A28.2,28.2 0 1,1 82.2,54A28.2,28.2 0 1,1 25.8,54Z"/><path fill="#5E4822" d="M32.4,54A21.6,21.6 0 1,1 75.6,54A21.6,21.6 0 1,1 32.4,54Z"/><path fill="#D8B160" d="M43.952,73.12A21.6,21.6 0 0,0 73.12,43.952A21.6,21.6 0 0,0 43.952,73.12Z"/></symbol>
+<symbol id="flecha" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="izq" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="der" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<!-- PORTADA · PASO 1 (al cargar) -->
+<section class="f hero1">
+  <span class="tag">Portada · paso 1 · al cargar</span>
+  <div class="grain"></div><div class="tendidos"></div>
+  <header class="hdr">
+    <a class="logo" href="#"><svg><use href="#logo"/></svg>Tendido</a>
+    <nav class="nav"><a href="#">Escalafón</a><a href="#">Ferias</a><a href="#">Glosario</a></nav>
+    <a class="glass" href="#">Abrir Tendido</a>
+  </header>
+  <div class="h1wrap">
+    <p class="kicker">App de toros · Temporadas 2025 y 2026</p>
+    <h1><span class="l1">Toda la temporada,</span><span class="l2">toro a toro.</span></h1>
+    <p class="sub">Carteles, resultados, escalafón y tu pasaporte de aficionado, en el móvil.</p>
+    <div class="hero-ctas"><a class="btn-grana" href="#">Abrir Tendido <svg><use href="#flecha"/></svg></a><a class="glass sec" href="#">Ver el escalafón 2026</a></div>
+  </div>
+  <p class="scrollcue">Baja y ábrela</p>
+  <div class="peek card"><div class="foto"></div><div class="sheen"></div><div class="filete"></div></div>
+</section>
+
+<!-- PORTADA · PASO 3 (tarjeta a pantalla completa) -->
+<section class="f hero3">
+  <span class="tag">Portada · paso 3 · tarjeta abierta</span>
+  <div class="card"><div class="foto"></div><div class="sheen"></div><div class="filete"></div>
+    <div class="g">
+      <div class="brand">Tendido<small>APP DE TOROS</small></div>
+      <div class="phone-zone">
+        <div class="phone">
+          <i class="btnhw" style="top:120px;height:25px"></i><i class="btnhw" style="top:160px;height:45px"></i><i class="btnhw" style="top:220px;height:45px"></i>
+          <div class="screen"><div class="island"></div><img src="maqueta-img/cap-hoy.webp" alt="Pantalla Hoy de Tendido con la semana de la Feria de Abril"><div class="glare"></div></div>
+        </div>
+        <div class="badge b1"><div class="v">2</div><div><b>Borja Jiménez · 2 orejas</b><span>Sevilla, Feria de Abril</span></div></div>
+        <div class="badge b2"><div class="v"><img src="maqueta-img/medalla-puerta-grande.webp" alt=""></div><div><b>Distinción: Puerta grande</b><span>En tu pasaporte · +200 puntos</span></div></div>
+      </div>
+      <div class="cl">
+        <h2>El cartel, el resultado y tu pasaporte.</h2>
+        <p>Calendario de festejos, resultados toro a toro y fichas de 385 toreros, 701 ganaderías y 817 plazas de España, Francia, Portugal y América.</p>
+        <div class="mini"><div>2.817<span>festejos</span></div><div>385<span>toreros</span></div><div>817<span>plazas</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="dock"><svg><use href="#logo"/></svg><div class="t"><b>Tendido</b><span>Sin descargar nada</span></div><a class="btn-grana" href="#">Abrir Tendido</a></div>
+</section>
+
+<!-- ASÍ ES TENDIDO -->
+<section class="f rail">
+  <span class="tag">Sección 2 · Así es Tendido</span>
+  <div class="wrap">
+    <p class="eyebrow">Así es Tendido</p>
+    <h2 class="t2">La tarde entera, en ocho pantallas.</h2>
+    <p class="lead">Son capturas de la app, con datos reales de la temporada 2026. Desliza para pasar.</p>
+  </div>
+  <div class="stage">
+    <div class="amb"></div>
+    <div class="rc l2"><img src="maqueta-img/cap-hoy.webp" alt=""></div>
+    <div class="rc l1"><img src="maqueta-img/cap-calendario.webp" alt=""></div>
+    <div class="rc c0"><img src="maqueta-img/cap-festejo.webp" alt="Resultado de la 3ª de la Feria de Abril en la Maestranza"></div>
+    <div class="rc r1"><img src="maqueta-img/cap-escalafon.webp" alt=""></div>
+    <div class="rc r2"><img src="maqueta-img/cap-torero.webp" alt=""></div>
+  </div>
+  <div class="wrap info">
+    <div>
+      <p class="meta">Resultados</p>
+      <h3>Toro a toro</h3>
+      <p>Qué cortó cada torero en cada toro, con la ganadería y la reseña de la tarde.</p>
+    </div>
+    <div class="ctrl">
+      <div class="pill"><button aria-label="Pantalla anterior"><svg><use href="#izq"/></svg></button><span>3 / 8</span><button aria-label="Pantalla siguiente"><svg><use href="#der"/></svg></button></div>
+      <a class="link-oro" href="#">Verlo en Tendido <svg width="16" height="16"><use href="#flecha"/></svg></a>
+    </div>
+  </div>
+  <div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<!-- LAS PLAZAS -->
+<section class="f plazas">
+  <span class="tag">Sección 3 · Las plazas</span>
+  <div class="head wrap" style="padding:0 var(--gutter)">
+    <p class="eyebrow">Las plazas</p>
+    <h2 class="t2" style="max-width:11ch">817 plazas, de Sevilla a Lima.</h2>
+    <p class="lead" style="max-width:34ch">Cada una con su ficha: fotos, categoría, las tardes de la temporada y su sello para tu pasaporte.</p>
+  </div>
+  <div class="pz-img">
+    <img class="next" src="maqueta-img/c_plaza_real_maestranza_de_caballeria_de_sevilla_0.webp" alt="El ruedo de la Real Maestranza de Caballería de Sevilla desde el tendido">
+    <p class="pz-cap"><b>Real Maestranza de Caballería · Sevilla</b>Foto: cesar.ruiz · CC BY-SA 3.0</p>
+  </div>
+  <ol class="pz-list">
+    <li class="on"><span class="n">Sevilla</span><span class="d" data-i="01"><span class="full">Real Maestranza · 1ª</span></span></li>
+    <li><span class="n">Madrid</span><span class="d" data-i="02"><span class="full">Las Ventas · 1ª</span></span></li>
+    <li><span class="n">Pamplona</span><span class="d" data-i="03"><span class="full">Plaza de 1ª</span></span></li>
+    <li><span class="n">Valencia</span><span class="d" data-i="04"><span class="full">Plaza de 1ª</span></span></li>
+    <li><span class="n">Zaragoza</span><span class="d" data-i="05"><span class="full">La Misericordia · 1ª</span></span></li>
+    <li><span class="n">El Puerto</span><span class="d" data-i="06"><span class="full">Plaza de 2ª</span></span></li>
+  </ol>
+  <div class="pz-foot"><a class="link-oro" href="#">Ver las 817 plazas en el mapa <svg width="16" height="16"><use href="#flecha"/></svg></a></div>
+</section>
+
+</body>
+</html>
