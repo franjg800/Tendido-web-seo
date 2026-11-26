@@ -24,16 +24,19 @@ function Ctas() {
  * <Coreografia/> en el cliente, con GSAP cargado en diferido.
  */
 export function CinematicHero({ cifras }: { cifras: Cifras }) {
+  const fh = fotoFija('F2')
+  const mh = medioFoto(fh.archivo)
   const f1 = fotoFija('F1')
   const m1 = medioFoto(f1.archivo)
   const hoy = medioCaptura('hoy')
   const festejo = medioCaptura('festejo')
   return (
     <section id="portada" className="portada" aria-labelledby="portada-h1">
-      <div className="portada-escena">
+      <div className="portada-hero">
+        <div className="portada-fondo" aria-hidden="true">
+          <Image src={`/fotos/${fh.archivo}`} alt="" fill priority sizes="100vw" quality={50} placeholder="blur" blurDataURL={mh.blur} />
+        </div>
         <div className="grano" aria-hidden="true" />
-        <div className="tendidos portada-tendidos" aria-hidden="true" />
-
         <div className="portada-intro">
           <p className="eyebrow">App de toros · Temporadas 2025 y 2026</p>
           <h1 id="portada-h1" className="portada-h1">
@@ -47,17 +50,10 @@ export function CinematicHero({ cifras }: { cifras: Cifras }) {
         <p className="pista" aria-hidden="true">
           Baja y ábrela
         </p>
-
-        <div className="llamada-portada" inert>
-          <p className="t-llamada">Tu próxima tarde ya tiene cartel.</p>
-          <p className="lead mx-auto mt-5 max-w-[46ch] text-center">Ábrela en el navegador: funciona en el móvil y en el ordenador.</p>
-          <div className="portada-ctas">
-            <Ctas />
-          </div>
-        </div>
-
+      </div>
+      <div className="portada-escena" id="escena-portada">
         <div className="tarjeta-pos">
-          <div className="tarjeta-entra entra-4">
+          <div className="tarjeta-entra">
             <div className="tarjeta">
               <div className="tarjeta-foto" aria-hidden="true">
                 <Image
