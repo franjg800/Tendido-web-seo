@@ -69,6 +69,12 @@ const datos: Datos = {
   tipoLidiador: bruto.tipoLidiador,
   nombresGanaderias: bruto.nombresGanaderias,
 }
+// Fotos fijas de la web que ya no salen de la app (la app solo enseña una foto por plaza).
+const extra = JSON.parse(readFileSync(p('data/fotos-extra.json'), 'utf8')) as Record<string, { tipo: 'toreros' | 'plazas'; id: string; foto: never }>
+for (const [archivo, x] of Object.entries(extra)) {
+  const dueno = datos[x.tipo].find((e: { id: string }) => e.id === x.id)
+  if (dueno && !(dueno.fotos ?? []).some((f) => f.archivo === archivo)) dueno.fotos = [...(dueno.fotos ?? []), x.foto]
+}
 asegura(p('data'))
 writeFileSync(p('data/datos.json'), JSON.stringify(datos))
 console.log('data/datos.json', (JSON.stringify(datos).length / 1024).toFixed(0), 'KB')

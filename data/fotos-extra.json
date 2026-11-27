@@ -1,0 +1,22 @@
+{
+ "c_plaza_cordoba_2.webp": {
+  "tipo": "plazas",
+  "id": "cordoba",
+  "foto": {
+   "archivo": "c_plaza_cordoba_2.webp",
+   "autor": "David Molina",
+   "licencia": "CC BY 2.0",
+   "pie": "File:Talavante en la Plaza de toros de Los Califas, Córdoba.jpg"
+  }
+ },
+ "c_plaza_el_puerto_de_santa_maria_2.webp": {
+  "tipo": "plazas",
+  "id": "el-puerto-de-santa-maria",
+  "foto": {
+   "archivo": "c_plaza_el_puerto_de_santa_maria_2.webp",
+   "autor": "Emijrp",
+   "licencia": "GFDL",
+   "pie": "File:Plaza de Toros de El Puerto de Santa María 7.JPG"
+  }
+ }
+}

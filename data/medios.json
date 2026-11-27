@@ -1,29 +1,29 @@
 {
  "fotos": {
-  "c_plaza_real_maestranza_de_caballeria_de_sevilla_0.webp": {
-   "w": 900,
-   "h": 600,
-   "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAAgAA4BaJbACdAEOln+K+AD+c0W2221vE5c1hPa2J2NdFuhvbAr0ZL6CGtiNPO8crY9nxq+iJNxXwAAAAA=="
+  "p_sevilla.webp": {
+   "w": 1280,
+   "h": 618,
+   "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMAAYAA4BaJQBOgCIZsepAfyAA+yMJOt7v/zM4rJHZsMqJyJ9c0udFhoFEqK5hFG/Ybr9QISXFoAAA"
   },
-  "c_plaza_las_ventas_2.webp": {
-   "w": 900,
-   "h": 675,
-   "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMAAkAA4BaJYwCdAD0paO7HEAA4nxFh6QkZPlV7MegBh5wFUiln5Bbyfo/d+OvhuoSo6w46jDVHbjgn3AAAA=="
+  "p_madrid.webp": {
+   "w": 1280,
+   "h": 750,
+   "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoMAAcAA4BaJQBOgCBj3k0zMAD+6yeKWzdb9TJHg7GDB/e0QKUdRV4VbfJaiQVcwhuNRti44ib7EXPwQ0qAAA=="
   },
-  "c_plaza_pamplona_2.webp": {
-   "w": 900,
-   "h": 598,
-   "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAAgAA4BaJaACdACzWn5OawAA/uPFKITJGcAcHmqKIX7IBjfHyvNbwdSmX3eCgdzDIVJD+oPi0h5C4dkwAAAA"
+  "p_pamplona.webp": {
+   "w": 1280,
+   "h": 863,
+   "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAAgAA4BaJYwCdAEO5zwja/YAAP39Mqmw1lu5PF+MMQ2x8y1M8zN1VMxHoFozokYk+z2/rHj5cQnfk0IAAA=="
   },
-  "c_plaza_valencia_1.webp": {
-   "w": 900,
-   "h": 600,
-   "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoMAAgAA4BaJYwCdAEPEIJLMaPAAP6YWL4wV6dmaRavU/Pf8qn4f2681gcv0MrKkxCV7kg7RmhPv1gAAAA="
+  "p_valencia.webp": {
+   "w": 1280,
+   "h": 898,
+   "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoMAAgAA4BaJQBOgBu0MFQgAPv/0FHlc/Oc/r4omGGVkYmOe8xZoLphUFAPkDccBoCB3nEQaBkg39AA"
   },
-  "c_plaza_zaragoza_3.webp": {
-   "w": 900,
-   "h": 605,
-   "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAAgAA4BaJQBOilAALs60mpTAAP60IwzL8BdvzCmIKS0F7rGmbNbz9BFTFhtAbN6AGEmCne1DDjpjoAAAAA=="
+  "p_zaragoza.webp": {
+   "w": 1280,
+   "h": 853,
+   "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoMAAgAA4BaJZgCdH8AE6N9DlgA/qlXGd1Hq3XUpJi+DzPFmk4vsU+Y2nuTrIndDIW6UwTldosiouqJpvfTbYL6ITtfBt8VQAA="
   },
   "c_plaza_el_puerto_de_santa_maria_2.webp": {
    "w": 900,
@@ -65,9 +65,9 @@
    "h": 600,
    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoMAAgAA4BaJYwCdAEeXQi/AAD963xfHg1WVV7WvNsbZx5rfZIY7y/TQmPYs0V+cfFGoMwAAAA="
   },
-  "l_plaza_arles.webp": {
-   "w": 900,
-   "h": 506,
+  "p_arles.webp": {
+   "w": 1280,
+   "h": 720,
    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoMAAcAA4BaJaACdADcEdO6rAD3C5IlPuieYS10O+rAIoIljXYMk3lBi1H9joOU0jn+w+/KFaaMAA=="
   },
   "c_plaza_jerez_de_la_frontera_0.webp": {
@@ -75,20 +75,20 @@
    "h": 598,
    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoMAAgAA4BaJQBOgB6RuvxP0AD8tPAQssadKi9G0CAeD1VzGl6KnMHrNIG7R948TR1H3qdahbnxds+DaDrfE5Y22kAAAA=="
   },
-  "c_plaza_cordoba_0.webp": {
-   "w": 900,
-   "h": 600,
-   "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoMAAgAA4BaJZACdAEQXtW9D+bzoAD8IsHmyx6GNrRdpqCeFY6uXZBRli3qri/YmWYAPScFuTrEv8W/sV9RtfzQUAYBwAAA"
+  "p_cordoba.webp": {
+   "w": 1280,
+   "h": 864,
+   "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwAgCdASoMAAgAA4BaJZACdGuAAknjxPogAAD+fem802ztZp/p6Izqm88b/TVUuZdAp+/R0fpwI8fHPQ5cJqoKeYAAAA=="
   },
   "l_plaza_caceres.webp": {
    "w": 900,
    "h": 461,
    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACwAQCdASoMAAYAA4BaJZQAAudrkvC4AP7rsUjLKeOYcdhqjtWBYTy4RTlgmcR6GdqNAAAA"
   },
-  "l_plaza_nimes.webp": {
-   "w": 900,
-   "h": 280,
-   "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoMAAQAA4BaJYwCdADc9vMiAADh8jMlf5wOLXzzybKK5Ki0lKYP6y5lCWAAAA=="
+  "p_nimes.webp": {
+   "w": 1280,
+   "h": 534,
+   "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoMAAUAA4BaJQBOmT+AxQ/W1AD5UTebQ0gdFBsXhrv3pP1xuZIVDN4Om0CMhcJgAAA="
   },
   "c_plaza_granada_1.webp": {
    "w": 900,
@@ -109,11 +109,6 @@
    "w": 900,
    "h": 675,
    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoMAAkAA4BaJQBOgCHVW6wAAPzZfPqzhaIikdkKk3lt8jEHv4/picdAbTiXuXTNe/sTBohzoAA="
-  },
-  "c_plaza_pamplona_3.webp": {
-   "w": 900,
-   "h": 606,
-   "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAAgAA4BaJYwCdAEO5fAamXAA/f0ybX5oIwIEDpCEwUi4tBYYh7WTRQ882BnCXYcCVoJKbVdYf/ZZkAA="
   },
   "l_plaza_teruel.webp": {
    "w": 900,
@@ -150,15 +145,15 @@
    "h": 1200,
    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoJAAwAA4BaJYwC7AD5dFvzAAD+8jvBF/w6sdiViZC+9PcFuJOSsN0mh8eLLiucLbdHtVtOk/3qGMH9k7Ol8SN/h58ig/gAAAA="
   },
-  "c_plaza_malaga_0.webp": {
-   "w": 900,
-   "h": 656,
-   "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAAkAA4BaJQBWACHesfH4VAAA/urzOsjvFi33jotUdLbvKeR5Trcx+YkwZ1jF9sL0uqrWJqdgAA=="
+  "p_malaga.webp": {
+   "w": 1280,
+   "h": 853,
+   "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoMAAgAA4BaJQBYdhtmAwGgAM49wVdeRapjVaFPFeX1z0lmxLq+Z5yG+x8jq4VTZoGXBNHw5nwVoffQqOAAAA=="
   },
-  "c_plaza_san_sebastian_0.webp": {
-   "w": 900,
-   "h": 677,
-   "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAQAgCdASoMAAkAA4BaJZQCdAEPS+hTD0oAAP7Jdy6RyzQjchSFOUe+p4+DmzMd+DU94j0szCOqmAAA"
+  "p_san-sebastian.webp": {
+   "w": 1280,
+   "h": 960,
+   "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAAkAA4BaJYwCdAELVcv6UIAA/qMpiBUNwrOkJZqdQHMmbIoO/l9OO5VCguHC9maFA7wxfTCZT5uwAAA="
   },
   "l_plaza_bilbao.webp": {
    "w": 900,
