@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const titulo = `${fe.nombre} ${fe.anio}: resultados y triunfadores`
   const n = fe.festejos.length
   const desc = descripcion(
-    `${fe.nombre} ${fe.anio} en ${fe.plaza.nombre}, ${fe.plaza.ciudad}: ${n === 1 ? '1 festejo' : `${n} festejos`} del ${fechaDiaMes(fe.desde)} al ${fechaDiaMes(fe.hasta)}. Triunfadores y resultados toro a toro de todas las tardes.`,
+    `${fe.nombre} ${fe.anio} en ${fe.plaza.nombre}, ${fe.plaza.ciudad}: ${n === 1 ? '1 festejo' : `${n} festejos`} del ${fechaDiaMes(fe.desde)} al ${fechaDiaMes(fe.hasta)}. Triunfadores y resultados de todas las tardes.`,
   )
   const ruta = `/ferias/${fe.slug}`
   return {
@@ -239,7 +239,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                     <div className="mt-5 lg:max-w-[920px]">
                       <table className="tabla">
                         <caption className="sr-only">
-                          Resultados toro a toro del {fechaDiaMes(f.fecha)}: {listaY(f.lidiadores.map((l) => r.nombreLidiador(l)))}
+                          Resultados del {fechaDiaMes(f.fecha)}: {listaY(f.lidiadores.map((l) => r.nombreLidiador(l)))}
                         </caption>
                         <thead>
                           <tr>
@@ -273,7 +273,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                       </table>
                     </div>
                   ) : (
-                    <p className="mt-4 text-medio">Terna: {listaY(f.lidiadores.map((l) => r.nombreLidiador(l)))}. Sin resultados toro a toro.</p>
+                    <p className="mt-4 text-medio">Terna: {listaY(f.lidiadores.map((l) => r.nombreLidiador(l)))}. Sin resultados detallados.</p>
                   )}
                 </article>
               )

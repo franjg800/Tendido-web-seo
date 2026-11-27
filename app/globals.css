@@ -923,7 +923,12 @@ html:not(.js) .dock {
 }
 .portada-fondo img {
   object-fit: cover;
-  object-position: 50% 60%;
+  object-position: 82% 50%;
+}
+@media (min-width: 900px) {
+  .portada-fondo img {
+    object-position: 50% 50%;
+  }
 }
 .portada-fondo::after {
   content: '';

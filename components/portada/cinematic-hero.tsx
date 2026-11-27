@@ -24,7 +24,7 @@ function Ctas() {
  * <Coreografia/> en el cliente, con GSAP cargado en diferido.
  */
 export function CinematicHero({ cifras }: { cifras: Cifras }) {
-  const fh = fotoFija('F2')
+  const fh = fotoFija('F7')
   const mh = medioFoto(fh.archivo)
   const f1 = fotoFija('F1')
   const m1 = medioFoto(f1.archivo)
@@ -40,7 +40,7 @@ export function CinematicHero({ cifras }: { cifras: Cifras }) {
         <div className="portada-intro">
           <p className="eyebrow">App de toros · Temporadas 2025 y 2026</p>
           <h1 id="portada-h1" className="portada-h1">
-            <span className="l1 entra-1">Toda la temporada,</span> <span className="l2 entra-2">toro a toro.</span>
+            <span className="l1 entra-1">Toda la temporada,</span> <span className="l2 entra-2">tarde a tarde.</span>
           </h1>
           <p className="portada-sub entra-3">Carteles, resultados, escalafón y tu pasaporte de aficionado, en el móvil.</p>
           <div className="portada-ctas entra-3">
@@ -135,7 +135,7 @@ export function CinematicHero({ cifras }: { cifras: Cifras }) {
                 <div className="tarjeta-texto">
                   <h2>El cartel, el resultado y tu pasaporte.</h2>
                   <p>
-                    Calendario de festejos, resultados toro a toro y fichas de {num(cifras.toreros)} toreros, {num(cifras.ganaderias)}{' '}
+                    Calendario de festejos, resultados de cada tarde y fichas de {num(cifras.toreros)} toreros, {num(cifras.ganaderias)}{' '}
                     ganaderías y {num(cifras.plazas)} plazas de España, Francia, Portugal y América.
                   </p>
                   <div className="mini">

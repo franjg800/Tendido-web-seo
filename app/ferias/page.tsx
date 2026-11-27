@@ -13,7 +13,7 @@ export function generateMetadata(): Metadata {
   const n = feriasDe(2026).length
   const titulo = 'Ferias taurinas 2026: fechas, plazas y triunfadores'
   const desc = descripcion(
-    `Las ${num(n)} ferias taurinas de 2026, de Fallas al Pilar, con sus fechas, su plaza y quién cortó más orejas. Resultados toro a toro de cada tarde.`,
+    `Las ${num(n)} ferias taurinas de 2026, de Fallas al Pilar, con sus fechas, su plaza y quién cortó más orejas. Resultados de cada tarde.`,
   )
   return {
     title: titulo,
@@ -61,7 +61,7 @@ export default function Page() {
         foto={{ archivo: f11.archivo, alt: f11.alt, texto: 'Joselito Adame en Mont-de-Marsan, 2014' }}
       >
         <p className="lead mt-5 max-w-[60ch]">
-          Las {num(f26.length)} ferias de la temporada 2026 con sus fechas, su plaza y quién cortó más orejas. Toca una para ver todas sus tardes, toro a toro.
+          Las {num(f26.length)} ferias de la temporada 2026 con sus fechas, su plaza y quién cortó más orejas. Toca una para ver todas sus tardes al detalle.
         </p>
       </CabeceraPagina>
       <div className="contenedor pb-20">

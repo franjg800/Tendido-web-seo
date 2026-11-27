@@ -28,7 +28,7 @@ export function generateMetadata(): Metadata {
   const c = cifras()
   const titulo = 'Tendido · App de toros: carteles, resultados y escalafón'
   const desc = descripcion(
-    `Calendario de festejos, resultados toro a toro, escalafón 2026 y fichas de ${num(c.toreros)} toreros y ${num(c.plazas)} plazas. Con pasaporte del aficionado y avisos.`,
+    `Calendario de festejos, resultados de cada tarde, escalafón 2026 y fichas de ${num(c.toreros)} toreros y ${num(c.plazas)} plazas. Con pasaporte del aficionado y avisos.`,
   )
   return {
     title: { absolute: titulo },
@@ -39,12 +39,12 @@ export function generateMetadata(): Metadata {
 }
 
 const CARRUSEL: Omit<FocusRailItem, 'imageSrc' | 'miniSrc' | 'blur'>[] = [
-  { id: 'hoy', meta: 'Portada', title: 'Lo que viene esta semana', description: 'Los festejos de la semana, día a día, y lo mejor de las últimas tardes.', alt: 'Pantalla Hoy con la semana de la Feria de Abril' },
+  { id: 'hoy', meta: 'Portada', title: 'Festejos de la semana', description: 'Los festejos de la semana, día a día, y lo mejor de las últimas tardes.', alt: 'Pantalla Hoy con la semana de la Feria de Abril' },
   { id: 'calendario', meta: 'Calendario', title: 'Carteles con fecha y hora', description: '', alt: 'Calendario con los próximos carteles' },
-  { id: 'festejo', meta: 'Resultados', title: 'Toro a toro', description: 'Qué cortó cada torero en cada toro, con la ganadería y la reseña de la tarde.', alt: 'Resultado de la 3ª de la Feria de Abril en la Maestranza' },
+  { id: 'festejo', meta: 'Resultados', title: 'Cada tarde, al detalle', description: 'Qué cortó cada torero en cada toro, con la ganadería y la reseña de la tarde.', alt: 'Resultado de la 3ª de la Feria de Abril en la Maestranza' },
   { id: 'escalafon', meta: 'Escalafón', title: 'Quién manda en la temporada', description: 'Matadores, novilleros, rejoneadores y ganaderías, por tardes, orejas y salidas a hombros.', alt: 'Escalafón de matadores 2026 con el podio' },
-  { id: 'torero', meta: 'Fichas', title: 'Roca Rey, en números', description: 'Toreros, ganaderías y plazas con fotos, temporada y trayectoria.', alt: 'Ficha de Roca Rey con su temporada 2026' },
-  { id: 'liga', meta: 'Competiciones', title: 'La Liga Nacional de Novilladas', description: 'Sus cinco circuitos, la Copa Chenel y el Ciclo de Novilladas sin Picadores de Andalucía.', alt: 'Pantalla de la Liga Nacional de Novilladas con el mapa de circuitos' },
+  { id: 'torero', meta: 'Fichas', title: 'Fichas de toreros, ganaderías y plazas', description: 'Fotos, temporada y trayectoria de cada torero, ganadería y plaza.', alt: 'Ficha de Roca Rey con su temporada 2026' },
+  { id: 'liga', meta: 'Competiciones', title: 'Competiciones taurinas', description: 'La Liga Nacional de Novilladas con sus cinco circuitos, la Copa Chenel y el Ciclo de Novilladas sin Picadores de Andalucía.', alt: 'Pantalla de la Liga Nacional de Novilladas con el mapa de circuitos' },
   { id: 'mapa', meta: 'Mapa', title: 'Las plazas, en el mapa', description: 'Dónde se torea, plaza a plaza, y qué tardes ha dado cada una.', alt: 'Mapa de plazas de España con sus tardes' },
   { id: 'glosario', meta: 'Glosario', title: '', description: 'Del albero al volapié, explicadas sin rodeos.', alt: 'Glosario taurino de Tendido' },
 ]
@@ -60,7 +60,7 @@ const PLAZAS = [
 
 const PASOS = [
   { n: '01', captura: 'pasaporte', titulo: 'Un sello por plaza.', texto: 'La Maestranza, Las Ventas, La Misericordia… Cada plaza tiene el suyo, y el día que vas se queda en tu pasaporte.', alt: 'Pasaporte de Tendido con sellos de Jaén, Zaragoza y Melilla' },
-  { n: '02', captura: 'logro', titulo: 'Medallas que se ganan en la plaza.', texto: 'Doce distinciones, de tu primera tarde a la Puerta Grande. Se giran con el dedo, en 3D.', alt: 'Distinción Puerta grande conseguida' },
+  { n: '02', captura: 'logro', titulo: 'Distinciones que se ganan en la plaza.', texto: 'Doce distinciones, de tu primera tarde a la Puerta Grande. Se giran con el dedo, en 3D.', alt: 'Distinción Puerta grande conseguida' },
   { n: '03', captura: 'tarjetero', titulo: 'Tus entradas, en el tarjetero.', texto: 'Guarda la entrada de cada tarde, con tendido, fila y asiento, y ponle nota a la corrida.', alt: 'Tarjetero con las entradas de la temporada' },
   { n: '04', captura: 'tarjetas', titulo: 'Para Instagram y WhatsApp.', texto: 'Tu temporada en una tarjeta lista para historias y estados.', alt: 'Tarjeta “Mi temporada” para compartir' },
 ]
@@ -73,7 +73,7 @@ export default function Portada() {
   const carrusel: FocusRailItem[] = CARRUSEL.map((it) => ({
     ...it,
     description: it.id === 'calendario' ? `${num(c.festejos2026)} festejos en 2026, cada uno con su cartel: plaza, hora, terna y ganadería.` : it.description,
-    title: it.id === 'glosario' ? `${num(c.terminos)} palabras de la plaza` : it.title,
+    title: it.id === 'glosario' ? `Glosario taurino: ${num(c.terminos)} palabras` : it.title,
     imageSrc: `/capturas/${it.id}.png`,
     miniSrc: `/capturas/mini/${it.id}.webp`,
     blur: medioCaptura(it.id).blur,
@@ -104,10 +104,10 @@ export default function Portada() {
     {
       p: '¿Qué es Tendido?',
       texto:
-        'Una app de toros: calendario de festejos con sus carteles, resultados toro a toro, escalafón de matadores, novilleros y rejoneadores, y fichas de toreros, ganaderías y plazas. Además, tu pasaporte de aficionado y avisos de lo que sigues.',
+        'Una app de toros: calendario de festejos con sus carteles, resultados de cada tarde, escalafón de matadores, novilleros y rejoneadores, y fichas de toreros, ganaderías y plazas. Además, tu pasaporte de aficionado y avisos de lo que sigues.',
       r: (
         <>
-          Una app de toros: calendario de festejos con sus carteles, resultados toro a toro,{' '}
+          Una app de toros: calendario de festejos con sus carteles, resultados de cada tarde,{' '}
           <Link href="/escalafon" className="enlace-texto">
             escalafón de matadores, novilleros y rejoneadores
           </Link>
@@ -168,7 +168,7 @@ export default function Portada() {
       '@id': `${SITE_O_LOCAL}/#app`,
       name: 'Tendido',
       description:
-        'App de toros: calendario de festejos, resultados toro a toro, escalafón taurino, fichas de toreros, ganaderías y plazas, y pasaporte del aficionado.',
+        'App de toros: calendario de festejos, resultados de cada tarde, escalafón taurino, fichas de toreros, ganaderías y plazas, y pasaporte del aficionado.',
       applicationCategory: 'SportsApplication',
       operatingSystem: 'Android, Web',
       url: APP_URL,
@@ -193,7 +193,7 @@ export default function Portada() {
         <div className="contenedor relative z-[1]">
           <p className="eyebrow">Así es Tendido</p>
           <h2 id="rail-titulo" className="t-h2 mt-3.5 max-w-[16ch]">
-            La tarde entera, en ocho pantallas.
+            La app completa, por dentro.
           </h2>
           <p className="lead mt-4">
             Son capturas de la app, con datos reales de la temporada 2026. <span className="lg:hidden">Desliza para pasar.</span>
@@ -348,7 +348,7 @@ export default function Portada() {
               <h2 id="ferias-titulo" className="t-h2 mt-3.5 max-w-[12ch]">
                 Cada feria, con sus triunfadores.
               </h2>
-              <p className="lead mt-4">Los resultados de todas las tardes, toro a toro, de Valencia a Lima.</p>
+              <p className="lead mt-4">Los resultados de todas las tardes, de Valencia a Lima.</p>
             </div>
           </div>
           <div className="mt-10 lg:mt-14">

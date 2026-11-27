@@ -60,7 +60,7 @@ export function ogPortada() {
           <Marca />
           <div style={{ display: 'flex', flexDirection: 'column', marginTop: 40, fontFamily: 'Bodoni', fontSize: 76, lineHeight: 1, color: '#F4EEE3' }}>
             <span style={{ fontWeight: 900 }}>Toda la temporada,</span>
-            <span style={{ fontWeight: 700, fontStyle: 'italic', color: '#D8B160', marginTop: 8 }}>toro a toro.</span>
+            <span style={{ fontWeight: 700, fontStyle: 'italic', color: '#D8B160', marginTop: 8 }}>tarde a tarde.</span>
           </div>
           <span style={{ marginTop: 34, fontSize: 28, color: '#B9AF9F', fontFamily: 'Bodoni', fontWeight: 900 }}>Carteles, resultados y escalafón</span>
         </div>
