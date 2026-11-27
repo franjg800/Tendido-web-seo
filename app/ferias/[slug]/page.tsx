@@ -67,6 +67,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const otroAnio = todasLasFerias().find((f) => f.anio !== fe.anio && f.nombre === fe.nombre && f.plaza.id === fe.plaza.id)
   const n = fe.festejos.length
   const iso = paisISO(fe.plaza.pais)
+  const rabos = fe.festejos.reduce((a, f) => a + f.toros.reduce((b, t) => b + (t.rabos || 0), 0), 0)
+  const puntos = [...fe.festejos].sort((a, b) => a.fecha.localeCompare(b.fecha)).map((f) => ({ f, o: f.toros.reduce((b, t) => b + (t.orejas || 0), 0) }))
 
   const listaMigas = [
     { nombre: 'Inicio', ruta: '/' },
@@ -131,15 +133,44 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <span>orejas</span>
           </div>
           <div>
+            <b className="num">{num(rabos)}</b>
+            <span>{rabos === 1 ? 'rabo' : 'rabos'}</span>
+          </div>
+          <div>
             <b className="num">{num(res.hombros)}</b>
             <span>{res.hombros === 1 ? 'salida a hombros' : 'salidas a hombros'}</span>
           </div>
         </div>
 
+        {puntos.length > 1 && (
+          <section aria-labelledby="mapa-tardes" className="mt-14 lg:mt-20">
+            <h2 id="mapa-tardes" className="t-h2">
+              La feria, tarde a tarde
+            </h2>
+            <div className="mt-6 rounded-[18px] bg-[#1e1915] p-5 lg:max-w-[920px]">
+              <ul className="grid grid-cols-9 gap-2 sm:grid-cols-[repeat(14,minmax(0,1fr))]" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                {puntos.map(({ f, o }) => (
+                  <li key={f.id}>
+                    <a
+                      href={`#festejo-${f.id}`}
+                      aria-label={`${fechaConDia(f.fecha)}: ${o === 0 ? 'sin orejas' : o === 1 ? '1 oreja' : `${o} orejas`}`}
+                      className="flex aspect-square items-center justify-center rounded-full text-[12px] font-bold"
+                      style={{ background: o >= 3 ? '#d6b05b' : o > 0 ? '#8a7340' : '#2e2720', color: o >= 3 ? '#1a1410' : '#f3ece0' }}
+                    >
+                      {o > 0 ? o : ''}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-[12.5px] text-medio">Cada círculo es una tarde, con sus orejas. Toca uno para ir a ella.</p>
+            </div>
+          </section>
+        )}
+
         {tri.length > 0 && (
           <section aria-labelledby="triunfadores" className="mt-14 lg:mt-20">
             <h2 id="triunfadores" className="t-h2">
-              Triunfadores
+              Los que más han cortado
             </h2>
             <div className="mt-6 lg:max-w-[920px]">
               <table className="tabla">
